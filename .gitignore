@@ -1,0 +1,26 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# IDE settings
+.vscode/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Original raw Olist dataset files
+Data/olist_*.csv
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
+# Unused baseline model
+Models/late_delivery_model.joblib
+
+# Old code backup
+old code.txt

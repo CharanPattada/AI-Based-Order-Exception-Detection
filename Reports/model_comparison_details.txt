@@ -1,0 +1,69 @@
+MODEL COMPARISON: RANDOM FOREST VS LOGISTIC REGRESSION
+=================================================================
+
+Both models use the same chronological 70% / 15% / 15% split. Each threshold is selected using validation data only. The final test set is not used for threshold selection or model selection; compare candidates using validation F1.
+
+Split dates:
+Training: 2016-09-15 12:16:38 to 2018-04-15 20:12:35
+Validation: 2018-04-15 20:17:11 to 2018-06-21 08:29:29
+Test: 2018-06-21 08:41:07 to 2018-08-29 15:00:37
+
+COMPARISON TABLE
+=================================================================
+              model  selected_threshold  validation_precision  validation_recall  validation_f1  test_accuracy  test_precision  test_recall  test_f1  test_roc_auc  test_average_precision  test_true_negatives  test_false_positives  test_false_negatives  test_true_positives
+Logistic Regression            0.711766              0.295789           0.363519       0.326175       0.860134        0.221701     0.444096 0.295755      0.812611                0.288230                12022                  1492                   532                  425
+      Random Forest            0.394835              0.250478           0.338939       0.288070       0.881487        0.230057     0.337513 0.273613      0.774664                0.294202                12433                  1081                   634                  323
+
+DETAILED RESULTS
+=================================================================
+
+Random Forest
+=============
+Selected validation threshold: 0.394835
+Validation F1: 0.2881
+Test accuracy: 0.8815
+Test precision: 0.2301
+Test recall: 0.3375
+Test F1: 0.2736
+Test ROC-AUC: 0.7747
+Test Average Precision: 0.2942
+
+Confusion matrix (rows=actual, columns=predicted; labels 0, 1):
+[[12433  1081]
+ [  634   323]]
+
+Classification report:
+               precision    recall  f1-score   support
+
+      On Time       0.95      0.92      0.94     13514
+Late Delivery       0.23      0.34      0.27       957
+
+     accuracy                           0.88     14471
+    macro avg       0.59      0.63      0.60     14471
+ weighted avg       0.90      0.88      0.89     14471
+
+
+Logistic Regression
+===================
+Selected validation threshold: 0.711766
+Validation F1: 0.3262
+Test accuracy: 0.8601
+Test precision: 0.2217
+Test recall: 0.4441
+Test F1: 0.2958
+Test ROC-AUC: 0.8126
+Test Average Precision: 0.2882
+
+Confusion matrix (rows=actual, columns=predicted; labels 0, 1):
+[[12022  1492]
+ [  532   425]]
+
+Classification report:
+               precision    recall  f1-score   support
+
+      On Time       0.96      0.89      0.92     13514
+Late Delivery       0.22      0.44      0.30       957
+
+     accuracy                           0.86     14471
+    macro avg       0.59      0.67      0.61     14471
+ weighted avg       0.91      0.86      0.88     14471

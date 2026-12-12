@@ -1,0 +1,68 @@
+RANDOM FOREST MODEL EVALUATION
+=======================================================
+
+{
+    "eligible_records": 96469,
+    "training_records": 67528,
+    "validation_records": 14470,
+    "testing_records": 14471,
+    "threshold_selection_method": "Maximum F1 on validation split",
+    "selected_classification_threshold": 0.394835325815508,
+    "validation_precision_at_selected_threshold": 0.25047801147227533,
+    "validation_recall_at_selected_threshold": 0.3389391979301423,
+    "validation_f1_at_selected_threshold": 0.2880703683342496,
+    "test_accuracy": 0.8814871121553451,
+    "test_precision": 0.23005698005698005,
+    "test_recall": 0.3375130616509927,
+    "test_f1_score": 0.27361287590004235,
+    "test_roc_auc": 0.7746641935937328,
+    "test_average_precision": 0.29420238112917607,
+    "test_confusion_matrix": [
+        [
+            12433,
+            1081
+        ],
+        [
+            634,
+            323
+        ]
+    ],
+    "train_date_start": "2016-09-15 12:16:38",
+    "train_date_end": "2018-04-15 20:12:35",
+    "validation_date_start": "2018-04-15 20:17:11",
+    "validation_date_end": "2018-06-21 08:29:29",
+    "test_date_start": "2018-06-21 08:41:07",
+    "test_date_end": "2018-08-29 15:00:37",
+    "evaluation_note": "The model is trained and evaluated retrospectively on historical delivered orders. The threshold is selected using validation data only; the test split is held out. Risk scores are not calibrated probabilities."
+}
+
+FINAL TEST CLASSIFICATION REPORT
+=======================================================
+               precision    recall  f1-score   support
+
+      On Time       0.95      0.92      0.94     13514
+Late Delivery       0.23      0.34      0.27       957
+
+     accuracy                           0.88     14471
+    macro avg       0.59      0.63      0.60     14471
+ weighted avg       0.90      0.88      0.89     14471
+
+
+TOP 15 IMPORTANT FEATURES
+=======================================================
+                           feature  importance
+numeric__purchase_to_carrier_hours    0.183575
+           numeric__purchase_month    0.130746
+   numeric__expected_delivery_days    0.113172
+            numeric__total_freight    0.084542
+      numeric__approval_wait_hours    0.063915
+            numeric__total_payment    0.050838
+            numeric__handover_hour    0.050034
+              numeric__total_price    0.047742
+    categorical__customer_state_SP    0.047694
+            numeric__purchase_hour    0.034710
+    categorical__customer_state_RJ    0.030266
+         numeric__purchase_weekday    0.023936
+         numeric__handover_weekday    0.021288
+    categorical__customer_state_MG    0.016428
+      categorical__seller_state_SP    0.014925

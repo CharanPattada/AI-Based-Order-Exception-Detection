@@ -1,0 +1,47 @@
+SELECTED LOGISTIC REGRESSION MODEL EVALUATION
+=======================================================
+
+{
+    "model": "Logistic Regression",
+    "eligible_records": 96469,
+    "training_records": 67528,
+    "validation_records": 14470,
+    "testing_records": 14471,
+    "selected_threshold": 0.7117661948926007,
+    "validation_precision": 0.29578947368421055,
+    "validation_recall": 0.36351875808538164,
+    "validation_f1": 0.3261752756819501,
+    "test_accuracy": 0.8601340612259001,
+    "test_precision": 0.22170057381324987,
+    "test_recall": 0.4440961337513062,
+    "test_f1": 0.29575504523312457,
+    "test_roc_auc": 0.8126108316944896,
+    "test_average_precision": 0.28822999447459857,
+    "test_confusion_matrix": [
+        [
+            12022,
+            1492
+        ],
+        [
+            532,
+            425
+        ]
+    ],
+    "training_date_start": "2016-09-15 12:16:38",
+    "training_date_end": "2018-04-15 20:12:35",
+    "validation_date_start": "2018-04-15 20:17:11",
+    "validation_date_end": "2018-06-21 08:29:29",
+    "test_date_start": "2018-06-21 08:41:07",
+    "test_date_end": "2018-08-29 15:00:37"
+}
+
+FINAL TEST CLASSIFICATION REPORT
+=======================================================
+               precision    recall  f1-score   support
+
+      On Time       0.96      0.89      0.92     13514
+Late Delivery       0.22      0.44      0.30       957
+
+     accuracy                           0.86     14471
+    macro avg       0.59      0.67      0.61     14471
+ weighted avg       0.91      0.86      0.88     14471
